@@ -1,5 +1,5 @@
 ## Fshell - console
-Console like interface, který umožňuje procházení souborovým systémem
+Console like rozhraní umožňuje procházení souborovým systémem a je spuštěno vždy po startu systému jako hlavní program, lze se přepnout do Fliku a zpět.
 
 
 ## Flik - textový editor
