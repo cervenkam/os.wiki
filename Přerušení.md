@@ -1,6 +1,6 @@
 ## Přerušení
 
-Stejně jako v MS-DOS budeme používat SW přerušení INT 0x21 jako víceúčelové přerušení známé též jako "DOS API", pro volání základní služeb našeho OS. Obsluha tohoto přerušení bude umístěna na statickém místě v paměti. Do registru AX se poté umístí číslo služby, která se má vykonat (klávesnice, výpis, práce s FS atd.).
+Stejně jako v MS-DOS budeme používat SW přerušení INT 0x21 jako víceúčelové přerušení známé též jako "DOS API", pro volání základní služeb našeho OS. Obsluha tohoto přerušení bude umístěna na statickém místě v paměti. Do registru AX se poté umístí číslo služby, která se má vykonat (klávesnice, výpis, práce s FS atd.) a do dalších registrů se umístí parametry služby např. řetězce, je potřeba dospecifikovat při implementaci služeb.
 `<table>
 <tr><td><h4>číslo sys. služby</h4></td><td><h4>popis</h4></td></tr>
 <tr><<td>01</td><td>Vstup znaku z klávesnice</td></tr>
