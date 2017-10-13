@@ -1,15 +1,6 @@
 ## Přerušení
 ￼
-
-+-------------------+      +--------------+       +----------+
-|                   | IRQ  |     PIC      |       |          |
-|     keyboard      | +--> |              | <---+ |   CPU    |
-|                   |      | IRQs + INTs  |       |          |
-+-------------------+      +--------------+       +----------+
-                           | 1    |  0x10 |
-                           | 2    |  0x20 |
-                           | 3    |  0x30 |
-                           +--------------+
+![Z klávesnice](https://download.hornet-cz.com/public/2017-10-13-10-15-asciiflow.com.png)
 
 Stejně jako v MS-DOS budeme používat SW přerušení INT 0x21 jako víceúčelové přerušení známé též jako "DOS API", pro volání základní služeb našeho OS. Obsluha tohoto přerušení bude umístěna na statickém místě v paměti. Do registru AX se poté umístí číslo služby, která se má vykonat (klávesnice, výpis, práce s FS atd.) a do dalších registrů se umístí parametry služby např. řetězce, je potřeba dospecifikovat při implementaci služeb.
 `<table>
