@@ -1,0 +1,242 @@
+# Získání velikosti volného místa na disku
+ - číslo služby: AH = 36h
+ - parametry: žádné
+ - návratové hodnoty:
+   - AX = FFFFh pokud je disk poškozený
+   - AX = počet sektorů celkem v jednom clusteru
+   - BX = počet volných clusterů
+   - CX = počet bytů v jednom sektoru
+   - DX = celkový počet clusterů na disku
+ - poznámky:
+   - vzorec pro výpočet volného místa na disku: AX * BX * CX
+   - vzorec pro výpočet celkového místa na disku: AX * CX * DX
+# Vytvoření nové prázdné složky
+ - číslo služby: AH = 39h
+ - parametry:
+   - DS:DX - pointer na adresu s názvem složky
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX neobsahuje žádnou užitečnou (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 03h, 05h }
+ - poznámky:
+   - všechny složky v cestě musí existovat kromě poslední
+   - selže, pokud je rodičovská složka je plná
+   - maximální délka složky: TODO vymysled maximální délku složky
+# Smazání složky
+ - číslo služby: AH = 3Ah
+ - parametry:
+   - DS:DX - pointer na adresu s názvem mazané složky
+ - návratové hodnoty:  
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX neobsahuje žádnou užitečnou (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 03h, 05h, 06h, 10h }
+ - poznámky:
+   - pokud cesta začíná "/" jedná se o absolutní cestu, jinak bude cesta relativní
+# Nastavení pracovního adresáře
+ - číslo služby: AH = 3B
+ - parametry:
+   - DS:DX - pointer na adresu s názvem složky
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX neobsahuje žádnou užitečnou (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 03h }
+ - poznámky:
+   - všechny složky v cestě musí existovat
+   - pokud je na začátku "/" jedná se o absolutní cestu, jinak relativní
+# Vytvoření prázdného souboru
+ - číslo služby: AH = 3Ch
+ - parametry:
+   - CX = atributy souboru
+   - DS:DX - pointer na adresu s názvem souboru
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX = pointer na handler souboru
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 03h,04h,05h }
+ - poznámky:
+   - pokud soubor existuje, vymaže se jeho obsah
+# Otevření souboru
+ - číslo služby: AH = 3B
+ - parametry:
+   - AL = přístupová práva k souboru
+   - DS:DX - pointer na adresu s názvem souboru
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX = pointer na handler souboru
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 01h, 02h, 03h, 04h, 05h, 0Ch, 56h }
+ - poznámky:
+   - pointer ukazuje na začátek souboru
+# Zavření souboru
+ - číslo služby: AH = 3E
+ - parametry:
+   - BX = pointer na handler souboru
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX = neobsahuje žádnou užitečnou (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 06h }
+ - poznámky
+   - žádné
+# Přečtení kusu souboru
+ - číslo služby: AH = EF
+ - parametry:
+   - BX = pointer na handler souboru
+   - CX = počet bytů, který se má přečíst
+   - DS:DX - pointer na začátek bufferu, do kterého se data načtou
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX = počet přečtených bytů (0, pokud jsem na konci souboru)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 05h, 06h }
+ - poznámky:
+   - data se čtou od poslední nastavené pozice
+   - počet přečtených dat může být méně, než je požadováno, proto AX
+# Zápis do souboru
+ - číslo služby: AH = 40
+ - parametry:
+   - BX = pointer na handler souboru
+   - CX = počet bytů, který se má zapsat
+   - DS:DX - pointer na začátek adresy s daty, která se mají zapsat
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX = počet zapsaných bytů
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 05h, 06h }
+ - poznámky:
+   - pokud je CX nulový, žádná data se nezapíšou, místo toho se soubor celý smaže, nebo rozšíří v závislosti na aktuální pozici
+   - data se zapíšou od poslední nastavené pozice v souboru, poté je pozice aktualizována
+   - pokud je AX < CX, tak to znamená, že je plný disk
+# Smazání souboru
+ - číslo služby: AH = 41H
+ - parametry:
+   - DS:DX - pointer na adresu s názvem souboru
+   - CL = maska s atributy pro smazání
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX = neobsahuje žádnou užitečnou hodnotu (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 02h, 03h, 05h }
+ - poznámky:
+   - wildcard nepodporuji (*.java)
+   - smazání otevřeného souboru může poškodit souborový systém
+# Nastavení aktuální pozice v souboru
+ - číslo služby: AH = 42
+ - parametry: 
+   - AL = začátek počítání pozice
+     - 00h = začátek souboru
+     - 01h = aktuální pozice v souboru
+     - 02h = konec souboru
+   - BX = pointer na handler souboru
+   - CX:DX = offset od originální pozice k nové pozici
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - DX:AX = nová pozice v bytech od začátku souboru
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 01h, 06h }
+ - poznámky:
+   - pokud bude nová pozice ukazovat za konec souboru, soubor se prodlouží
+# Získání atributů  souboru
+ - číslo služby: AH = 43
+ - parametry:
+   - AL = 00h
+   - DS:DX = pointer na adresu s názvem souboru
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - CX = atributy souboru
+   	 - AX = neobsahuje žádnou užitečnou hodnotu (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 01h, 02h, 03h, 05h }
+# Nastavení atributů souboru
+ - číslo služby: AH = 43
+ - parametry:
+   - AL = 01h
+   - CX = nové parametry souboru
+   - DS:DX = pointer na adresu s názvem souboru
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - CX = atributy souboru
+   	 - AX = neobsahuje žádnou užitečnou hodnotu (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 01h, 02h, 03h, 05h }
+# Získání názvu aktuálního adresáře
+ - číslo služby: AH = 47
+ - parametry:
+   - DS:SI - pointer na adresu s názvem adresáře
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX = neobsahuje žádnou užitečnou hodnotu (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 0Fh }
+# Přejmenování souboru
+ - číslo služby: AH = 56
+ - parametry:
+   - DS:DX - pointer na adresu s názvem existujícího souboru
+   - ES:DI - pointer na adresu s novým názvem souboru
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX = neobsahuje žádnou užitečnou hodnotu (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 02h, 03h, 05h, 11h }
+ - poznámky:
+   - pomocí přejmenování souboru lze přesouvat soubory mezi složkami
+   - otevřené soubory nemůžou být přejmenovány
+# Získání časového údaje o posledním zápisu do souboru
+ - číslo služby: AH = 57
+ - parametry:
+   - AL = 00h
+   - BX = pointer na adresu s názvem souboru
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - CX = datum
+   	 - DX = čas
+   	 - AX = neobsahuje žádnou užitečnou hodnotu (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 01h,06h }
+# Nastavení časového údaje o posledním zápisu do souboru
+ - číslo služby: AH = 57
+ - parametry:
+   - AL = 00h
+   - BX = pointer na adresu s názvem souboru
+   - CX = nový datum
+   - DX = nový čas
+ - návratové hodnoty:
+   - úspěch:
+   	 - CF je prázdný
+   	 - AX = neobsahuje žádnou užitečnou hodnotu (je vynulován)
+   - neúspěch:
+   	 - CF obsahuje chybu
+   	 - AX = číslo chyby { 01h,06h }
