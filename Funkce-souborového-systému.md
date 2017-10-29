@@ -67,7 +67,7 @@
  - poznámky:
    - pokud soubor existuje, vymaže se jeho obsah
 # Otevření souboru
- - číslo služby: AH = 3B
+ - číslo služby: AH = 3D
  - parametry:
    - AL = přístupová práva k souboru
    - DS:DX - pointer na adresu s názvem souboru
