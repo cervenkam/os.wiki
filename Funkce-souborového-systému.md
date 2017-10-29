@@ -81,7 +81,7 @@
  - poznámky:
    - pointer ukazuje na začátek souboru
 # Zavření souboru
- - číslo služby: AH = 3E
+ - číslo služby: AH = 3Eh
  - parametry:
    - BX = pointer na handler souboru
  - návratové hodnoty:
@@ -94,7 +94,7 @@
  - poznámky
    - žádné
 # Přečtení kusu souboru
- - číslo služby: AH = EF
+ - číslo služby: AH = 3Fh
  - parametry:
    - BX = pointer na handler souboru
    - CX = počet bytů, který se má přečíst
@@ -110,7 +110,7 @@
    - data se čtou od poslední nastavené pozice
    - počet přečtených dat může být méně, než je požadováno, proto AX
 # Zápis do souboru
- - číslo služby: AH = 40
+ - číslo služby: AH = 40h
  - parametry:
    - BX = pointer na handler souboru
    - CX = počet bytů, který se má zapsat
@@ -127,7 +127,7 @@
    - data se zapíšou od poslední nastavené pozice v souboru, poté je pozice aktualizována
    - pokud je AX < CX, tak to znamená, že je plný disk
 # Smazání souboru
- - číslo služby: AH = 41H
+ - číslo služby: AH = 41h
  - parametry:
    - DS:DX - pointer na adresu s názvem souboru
    - CL = maska s atributy pro smazání
@@ -142,7 +142,7 @@
    - wildcard nepodporuji (*.java)
    - smazání otevřeného souboru může poškodit souborový systém
 # Nastavení aktuální pozice v souboru
- - číslo služby: AH = 42
+ - číslo služby: AH = 42h
  - parametry: 
    - AL = začátek počítání pozice
      - 00h = začátek souboru
@@ -160,7 +160,7 @@
  - poznámky:
    - pokud bude nová pozice ukazovat za konec souboru, soubor se prodlouží
 # Získání atributů  souboru
- - číslo služby: AH = 43
+ - číslo služby: AH = 43h
  - parametry:
    - AL = 00h
    - DS:DX = pointer na adresu s názvem souboru
@@ -173,7 +173,7 @@
    	 - CF obsahuje chybu
    	 - AX = číslo chyby { 01h, 02h, 03h, 05h }
 # Nastavení atributů souboru
- - číslo služby: AH = 43
+ - číslo služby: AH = 43h
  - parametry:
    - AL = 01h
    - CX = nové parametry souboru
@@ -187,7 +187,7 @@
    	 - CF obsahuje chybu
    	 - AX = číslo chyby { 01h, 02h, 03h, 05h }
 # Získání názvu aktuálního adresáře
- - číslo služby: AH = 47
+ - číslo služby: AH = 47h
  - parametry:
    - DS:SI - pointer na adresu s názvem adresáře
  - návratové hodnoty:
@@ -198,7 +198,7 @@
    	 - CF obsahuje chybu
    	 - AX = číslo chyby { 0Fh }
 # Přejmenování souboru
- - číslo služby: AH = 56
+ - číslo služby: AH = 56h
  - parametry:
    - DS:DX - pointer na adresu s názvem existujícího souboru
    - ES:DI - pointer na adresu s novým názvem souboru
@@ -213,7 +213,7 @@
    - pomocí přejmenování souboru lze přesouvat soubory mezi složkami
    - otevřené soubory nemůžou být přejmenovány
 # Získání časového údaje o posledním zápisu do souboru
- - číslo služby: AH = 57
+ - číslo služby: AH = 57h
  - parametry:
    - AL = 00h
    - BX = pointer na adresu s názvem souboru
@@ -227,7 +227,7 @@
    	 - CF obsahuje chybu
    	 - AX = číslo chyby { 01h,06h }
 # Nastavení časového údaje o posledním zápisu do souboru
- - číslo služby: AH = 57
+ - číslo služby: AH = 57h
  - parametry:
    - AL = 00h
    - BX = pointer na adresu s názvem souboru
