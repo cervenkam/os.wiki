@@ -12,7 +12,7 @@
    - BX - počet pixelů nad textem + osa x
    - DS:CX - adresa řetězce
  - návratové hodnoty:
- - poznámky:
+ - poznámky: defaultné se volí font s číslem 0
 
 # Přepnutí fontu
  - číslo služby: AH = 02h
