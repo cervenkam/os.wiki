@@ -1,8 +1,5 @@
 ##Grafické Funkce - Přerušení 0x22
 
-AH - 0x00 = přepnutí do video modu
-AH - 0x01 = výpis řetězce, bx - pozice osa x, ds:cx - adresa zpravy
-
 # Přepnutí do video Režimu
  - číslo služby: AH = 00h
  - parametry:
@@ -17,3 +14,9 @@ AH - 0x01 = výpis řetězce, bx - pozice osa x, ds:cx - adresa zpravy
  - návratové hodnoty:
  - poznámky:
 
+# Přepnutí fontu
+ - číslo služby: AH = 02h
+ - parametry:
+   - BX - číslo font (3 možnosti)
+ - návratové hodnoty:
+ - poznámky:
