@@ -10,6 +10,10 @@
  - poznámky:
    - vzorec pro výpočet volného místa na disku: AX * BX * CX
    - vzorec pro výpočet celkového místa na disku: AX * CX * DX
+# Naformátování disku
+ - číslo služby: AH = 37h
+ - parametry: žádné
+ - návratové hodnoty: zatím žádné
 # Vytvoření nové prázdné složky
  - číslo služby: AH = 39h
  - parametry:
